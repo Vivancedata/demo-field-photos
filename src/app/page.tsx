@@ -207,7 +207,9 @@ export default function Home() {
         {/* Always mounted so screen readers announce the error when it lands. */}
         <div aria-live="polite">
           {error ? <p className="mt-3 break-words text-sm text-destructive">{error}</p> : null}
-          {capture ? <p className="sr-only">Capture matched. The result is below.</p> : null}
+          {capture ? (
+            <p className="sr-only">{CONFIDENCE_LABEL[capture.match_confidence]}. The result is below.</p>
+          ) : null}
         </div>
       </div>
 

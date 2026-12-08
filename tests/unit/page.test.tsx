@@ -64,12 +64,12 @@ describe("field photos page", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/extract", expect.objectContaining({ method: "POST" }));
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({ jobs: SAMPLE_JOBS, text: SAMPLE_NOTE });
 
-    expect(screen.getByText(/tentative — confirm before filing/i)).toBeVisible();
+    expect(screen.getByText("Tentative — confirm before filing")).toBeVisible();
     expect(screen.getByText(CAPTURE.match_reasoning)).toBeVisible();
     expect(screen.getByText("Capture").nextElementSibling).toHaveTextContent("Handwritten note");
     expect(screen.getByRole("heading", { name: /flagged, not guessed/i })).toBeVisible();
     expect(screen.getByText("torn corner")).toBeVisible();
-    expect(screen.getByText("Capture matched. The result is below.")).toBeInTheDocument();
+    expect(screen.getByText("Tentative — confirm before filing. The result is below.")).toBeInTheDocument();
   });
 
   it("shows no job id when there is no confident match", async () => {
@@ -84,6 +84,8 @@ describe("field photos page", () => {
     expect(await screen.findByText("No confident match")).toBeVisible();
     expect(screen.queryByText("JOB-4478")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /flagged, not guessed/i })).not.toBeInTheDocument();
+    expect(screen.getByText("No confident match. The result is below.")).toBeInTheDocument();
+    expect(screen.queryByText(/capture matched/i)).not.toBeInTheDocument();
   });
 
   it("clears a stale result as soon as the note is edited", async () => {
