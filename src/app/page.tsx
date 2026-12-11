@@ -42,6 +42,26 @@ const intro = (
   </>
 );
 
+// Collapsed by default so the tool itself stays above the fold; the video
+// only loads its metadata until someone opens it.
+const walkthrough = (
+  <details className="mt-10 rounded-md border border-border">
+    <summary className="cursor-pointer px-4 py-3.5 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground">
+      Watch first — a 40-second walkthrough
+    </summary>
+    <video
+      className="block h-auto w-full rounded-b-md border-t border-border"
+      src="/videos/field-photos-demo.mp4"
+      width={1280}
+      height={720}
+      controls
+      playsInline
+      preload="metadata"
+      aria-label="Field photos demo video"
+    />
+  </details>
+);
+
 const footer = (
   <footer className="mt-16 border-t border-border pt-6 text-sm text-muted-foreground">
     Built by{" "}
@@ -115,8 +135,9 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16">
       {intro}
+      {walkthrough}
 
-      <div className="mt-10 rounded-md border border-border bg-card p-6">
+      <div className="mt-6 rounded-md border border-border bg-card p-6">
         <label htmlFor="open-jobs" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
           Today’s open jobs
         </label>

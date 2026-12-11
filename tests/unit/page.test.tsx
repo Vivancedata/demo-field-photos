@@ -38,6 +38,21 @@ describe("field photos page", () => {
     expect(screen.getByText(/add a field photo, or paste the note/i)).toBeVisible();
   });
 
+  it("offers the 40-second walkthrough above the tool, collapsed so the tool stays in view", () => {
+    render(<Home />);
+    const video = screen.getByLabelText("Field photos demo video");
+    expect(video.tagName).toBe("VIDEO");
+    expect(video).toHaveAttribute("src", "/videos/field-photos-demo.mp4");
+    expect(video).toHaveAttribute("controls");
+    expect(video).toHaveAttribute("preload", "metadata");
+    const details = video.closest("details");
+    expect(details).not.toBeNull();
+    expect(details).not.toHaveAttribute("open");
+    expect(details?.querySelector("summary")).toHaveTextContent(/watch first/i);
+    const jobs = screen.getByRole("textbox", { name: /today’s open jobs/i });
+    expect(details!.compareDocumentPosition(jobs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("loads the sample note and enables matching", async () => {
     const user = userEvent.setup();
     render(<Home />);
